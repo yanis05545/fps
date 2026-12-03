@@ -2,6 +2,7 @@
 // Drops the biggest mip level of oversized compressed textures so the GPU
 // samples/stores smaller textures. Works by patching libGTASA.so's GOT
 // (no hardcoded offsets), so it is independent of the game build.
+#include <mod/config.h>
 #include <mod/amlmod.h>
 #include <android/log.h>
 #include <elf.h>
