@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.18)
+project(fps_optimization CXX)
+set(CMAKE_CXX_STANDARD 17)
+add_library(fps_optimization SHARED fps_optimization.cpp)
+target_include_directories(fps_optimization PRIVATE ${CMAKE_SOURCE_DIR}/aml)
+target_compile_options(fps_optimization PRIVATE -O2 -fvisibility=hidden -Wall)
+target_link_libraries(fps_optimization log dl)
+target_link_options(fps_optimization PRIVATE -Wl,-z,max-page-size=16384 -s)
